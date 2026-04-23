@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Télécharger notre application</title>
+    <script>
+        function redirect() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            
+            // Si c'est un appareil Apple
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                window.location.replace("https://apps.apple.com/fr/app/e-motum/id1638685360");
+            }
+            // Si c'est un appareil Android
+            else if (/android/i.test(userAgent)) {
+                window.location.replace("https://play.google.com/store/apps/details?id=com.emotum&hl=fr&pli=1");
+            }
+            // Si c'est un ordinateur (redirection vers une page de secours)
+            else {
+                window.location.replace("https://e-motum.net/");
+            }
+        }
+        window.onload = redirect;
+    </script>
+</head>
+<body>
+    <p>Redirection en cours...</p>
+</body>
+</html>
